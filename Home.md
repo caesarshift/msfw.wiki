@@ -4,7 +4,7 @@ msfw provides a CLI for the built-in Windows firewall in Windows 7 or later. The
 
 ### Translation table (and, by extension, feature comparison)
 
-Example commands copied from [Windows IT Pro](http://windowsitpro.com/windows-server/top-10-windows-firewall-netsh-commands)
+Example netsh commands copied from [Windows IT Pro](http://windowsitpro.com/windows-server/top-10-windows-firewall-netsh-commands)
 
 | Task | netsh advfirewall | msfw |
 | ---- | ----------------- | ---- |
@@ -22,3 +22,7 @@ Example commands copied from [Windows IT Pro](http://windowsitpro.com/windows-se
 | enable rule group | netsh advfirewall firewall set rule group="remote desktop" new enable=Yes | |
 | export firewall config | netsh advfirewall export "C:\temp\WFconfiguration.wfw" | |
 | export firewall config | netsh advfirewall import "C:\temp\WFconfiguration.wfw" | |
+
+### Running in block all mode
+If you're running in block all mode, then you can focus on only creating allow rules. If you're connected to a domain, then one of the first rules that you want to add is to allow your computer to talk to the domain controllers.
+
